@@ -1,0 +1,13 @@
+{
+  "name": "宝可梦属性相性查询",
+  "short_name": "属性相性",
+  "description": "选择防御属性，查看各属性的进攻克制效果",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#070b18",
+  "theme_color": "#0b1020",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "ico.ico", "sizes": "any", "type": "image/x-icon", "purpose": "any" }
+  ]
+}

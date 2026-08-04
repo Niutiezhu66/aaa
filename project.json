@@ -1,0 +1,19 @@
+{
+    "project_name": "",
+    "version_name": "1.0.0",
+    "version_code": "1",
+    "label": "My App",
+    "package_name": "com.example.myapp",
+    "icon_path": "",
+    "output_path": "C:/Users/Administrator/Desktop/a.apk",
+    "source_path": "C:/Users/Administrator/Desktop/poke/属性克制/index.html",
+    "keystore_path": "C:/Users/Administrator/Desktop/poke/属性克制/debug.keystore",
+    "storepass": "1",
+    "alias": "1",
+    "keypass": "123",
+    "permissions": [],
+    "permission_configured": false,
+    "style_theme": "默认",
+    "disable_swipe_refresh": false,
+    "screen_orientation": "自动旋转"
+}

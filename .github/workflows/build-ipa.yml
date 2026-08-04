@@ -1,0 +1,56 @@
+name: Build iOS IPA (unsigned, for sideloading)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build-ipa:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install JS deps & sync web assets
+        run: |
+          npm install
+          npx cap copy ios || true
+
+      - name: Ensure CocoaPods
+        run: |
+          which pod >/dev/null 2>&1 || brew install cocoapods
+
+      - name: Pod install
+        run: |
+          cd ios/App
+          pod install --repo-update
+
+      - name: Archive (unsigned)
+        run: |
+          cd ios/App
+          xcodebuild archive \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -archivePath "$PWD/build/App.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="-"
+
+      - name: Package unsigned IPA
+        run: |
+          cd ios/App
+          rm -rf Payload && mkdir -p Payload
+          cp -R build/App.xcarchive/Products/Applications/*.app Payload/
+          zip -r "$GITHUB_WORKSPACE/PokeTypeChecker.ipa" Payload
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PokeTypeChecker-unsigned
+          path: PokeTypeChecker.ipa

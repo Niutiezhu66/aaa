@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="宝可梦属性相性" />
+  <title>宝可梦属性相性查询</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" href="ico.ico" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- 背景：动态极光光斑 + 柔光弧 -->
+  <div class="aurora" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-4"></span>
+    <span class="ring ring-1"></span>
+    <span class="ring ring-2"></span>
+  </div>
+
+  <main class="app">
+    <!-- 头部 -->
+    <header class="glass hero">
+      <div class="hero-arc" aria-hidden="true"></div>
+      <div class="brand">
+        <span class="brand-badge"><img src="ico.ico" alt="" /></span>
+        <div class="brand-text">
+          <h1 class="title">属性相性查询</h1>
+          <p class="subtitle">选择 1–2 个防御属性，查看各属性的进攻效果</p>
+        </div>
+      </div>
+
+      <!-- 已选属性（可点击移除） -->
+      <div id="selected-chips" class="chips" aria-live="polite"></div>
+    </header>
+
+    <!-- 属性选择 -->
+    <section class="glass panel">
+      <div class="panel-head">
+        <h2>防御属性</h2>
+        <span class="hint" id="counter">0 / 2</span>
+      </div>
+      <div class="type-grid" id="typeGrid"></div>
+    </section>
+
+    <!-- 结果 -->
+    <section class="glass panel result-panel">
+      <div id="instruction" class="instruction">请选择一个或两个防御属性 ✨</div>
+      <div id="result" class="result"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

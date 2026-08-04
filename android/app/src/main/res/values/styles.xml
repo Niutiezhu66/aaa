@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TypeChecker" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#070b18</item>
+        <item name="android:navigationBarColor">#070b18</item>
+        <item name="android:colorBackground">#070b18</item>
+        <item name="android:windowBackground">#070b18</item>
+    </style>
+    <style name="Theme.TypeChecker.NoActionBar" parent="Theme.TypeChecker" />
+</resources>
